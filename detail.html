@@ -8,7 +8,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="assets/style.css" />
     <style>
 
     </style>
@@ -16,18 +16,23 @@
   <body>
     <header class="nav">
       <div class="wrap">
-        <a class="logo" href="pelatihan.html">FRESH<b>Consultant</b></a>
-        <ul>
-          <li><a href="pelatihan.html">Beranda</a></li>
-          <li>Tentang Kami</li>
-          <li>Pelatihan ⌄</li>
-          <li>Artikel</li>
-          <li>Aktivitas</li>
-          <li>Kontak</li>
-        </ul>
+        <a class="logo" href="index.html">FRESH<b>Consultant</b></a>
+        <nav class="nav-menu" id="fc-nav-menu" aria-label="Navigasi Utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li>Tentang Kami</li>
+            <li>Pelatihan ⌄</li>
+            <li>Artikel</li>
+            <li>Aktivitas</li>
+            <li>Kontak</li>
+          </ul>
+        </nav>
         <div class="sp">
-          <span class="ico">⌕</span
+          <a class="ico" href="index.html#pencarian" aria-label="Cari">⌕</a
           ><a class="btn" href="daftar.html">Hubungi Kami</a>
+          <button type="button" class="nav-toggle" id="fc-nav-toggle" aria-label="Buka Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </div>
     </header>
@@ -40,7 +45,7 @@
         <div class="chk">
           ✓ Termasuk Sertifikat Kompetensi KEMNAKER RI (Lulus Ujian Evaluasi)
         </div>
-        <a class="btn">Daftar Pelatihan Sekarang</a>
+        <a class="btn" href="#form-daftar">Daftar Pelatihan Sekarang</a>
       </div>
       <div class="im">👷</div>
     </div>
@@ -53,14 +58,17 @@
     </div>
     <div class="tabs">
       <div class="wrap">
-        <span class="a">Overview</span><span>Kurikulum</span
-        ><span>Persyaratan</span><span>Fasilitas</span
-        ><span>Training Method</span><span>Jadwal</span>
+        <a href="#overview" class="a">Overview</a>
+        <a href="#kurikulum">Kurikulum</a>
+        <a href="#persyaratan">Persyaratan</a>
+        <a href="#fasilitas">Fasilitas</a>
+        <a href="#training-method">Training Method</a>
+        <a href="#jadwal">Jadwal</a>
       </div>
     </div>
     <div class="wrap main">
       <div class="cont">
-        <h2>Tentang Pelatihan</h2>
+        <h2 id="overview">Tentang Pelatihan</h2>
         <p>
           Terjatuh dari ketinggian adalah salah satu penyebab kematian paling
           umum di lokasi konstruksi, tetapi dalam setiap jenis usaha, bekerja di
@@ -74,7 +82,7 @@
           untuk membekali pekerja dengan pengetahuan dan keterampilan untuk
           bekerja dengan aman dalam setiap situasi ketinggian.
         </p>
-        <h2>Modul yang Dipelajari</h2>
+        <h2 id="kurikulum">Modul yang Dipelajari</h2>
         <div class="box">
           <div class="hd">Kelompok Dasar<span>⌃</span></div>
           <ul>
@@ -113,7 +121,7 @@
             </li>
           </ul>
         </div>
-        <h2 style="margin-top: 50px">Persyaratan Peserta</h2>
+        <h2 id="persyaratan" style="margin-top: 50px">Persyaratan Peserta</h2>
         <div class="box">
           <ul>
             <li>Berpendidikan sekurang-kurangnya berpendidikan SD</li>
@@ -122,7 +130,7 @@
             <li>Bekerja penuh di instansi yang bersangkutan</li>
           </ul>
         </div>
-        <h2 style="margin-top: 50px">Fasilitas</h2>
+        <h2 id="fasilitas" style="margin-top: 50px">Fasilitas</h2>
         <div class="box">
           <ul>
             <li>Training Kit</li>
@@ -132,7 +140,7 @@
             <li>Souvenir</li>
           </ul>
         </div>
-        <h2 style="margin-top: 50px">Training Method</h2>
+        <h2 id="training-method" style="margin-top: 50px">Training Method</h2>
         <div class="box">
           <ul>
             <li>Pre Test</li>
@@ -143,7 +151,7 @@
             <li>Evaluation</li>
           </ul>
         </div>
-        <h2 style="margin-top: 50px">Jadwal Pelatihan Tersedia</h2>
+        <h2 id="jadwal" style="margin-top: 50px">Jadwal Pelatihan Tersedia</h2>
         <div class="tb">
           <span>Tanggal</span><span>Tempat</span><span>Kota</span>
         </div>
@@ -152,21 +160,21 @@
           ><span>-</span><span>Yogyakarta</span>
         </div>
       </div>
-      <div class="form">
-        <label>Nama Lengkap <i>*</i></label>
-        <div class="in">Masukkan nama lengkap Anda</div>
-        <label>Nama Perusahaan <i>*</i></label>
-        <div class="in">Masukkan nama perusahaan</div>
-        <label>Email <i>*</i></label>
-        <div class="in">Masukkan email Anda</div>
-        <label>No Hp <i>*</i></label>
-        <div class="in">Masukkan nomor HP Anda</div>
-        <label>Judul Pelatihan <i>*</i></label>
-        <div class="in">Masukkan judul pelatihan</div>
-        <label>Pesan <i>*</i></label>
-        <div class="in">Tulis pesan Anda</div>
-        <a class="btn">Daftar Pelatihan Sekarang</a>
-      </div>
+      <form class="form" id="form-daftar">
+        <label for="fc_nama">Nama Lengkap <i>*</i></label>
+        <input id="fc_nama" type="text" name="nama_lengkap" placeholder="Masukkan nama lengkap Anda" required />
+        <label for="fc_perusahaan">Nama Perusahaan <i>*</i></label>
+        <input id="fc_perusahaan" type="text" name="nama_perusahaan" placeholder="Masukkan nama perusahaan" required />
+        <label for="fc_email">Email <i>*</i></label>
+        <input id="fc_email" type="email" name="email" placeholder="Masukkan email Anda" required />
+        <label for="fc_hp">No Hp <i>*</i></label>
+        <input id="fc_hp" type="tel" name="no_hp" placeholder="Masukkan nomor HP Anda" required />
+        <label for="fc_judul">Judul Pelatihan <i>*</i></label>
+        <input id="fc_judul" type="text" name="judul_pelatihan" value="Pembinaan dan Sertifikasi Tenaga Kerja Bangunan Tinggi (TKBT) Tingkat 2 by KEMNAKER RI" required />
+        <label for="fc_pesan">Pesan <i>*</i></label>
+        <textarea id="fc_pesan" name="pesan" placeholder="Tulis pesan Anda" required></textarea>
+        <button type="submit" class="btn">Daftar Pelatihan Sekarang</button>
+      </form>
     </div>
     <div class="rel">
       <div class="wrap">
@@ -237,20 +245,27 @@
           <div>
             <h5>Butuh bantuan?</h5>
             <div class="ct">
-              <i></i>
+              <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i>
               <div>Kontak<br /><small>(0274) 422-1986</small></div>
             </div>
             <div class="ct">
-              <i></i>
+              <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></i>
               <div>Email<br /><small>fresh_consultant@yahoo.com</small></div>
             </div>
           </div>
         </div>
         <div class="cp">
           <span>Copyright 2026. PT FRESH GALANG MANDIRI</span>
-          <div class="soc"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="soc">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
         </div>
       </div>
     </footer>
+    <script src="assets/main.js"></script>
   </body>
 </html>

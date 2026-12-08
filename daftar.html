@@ -13,18 +13,23 @@
   <body>
     <header class="nav">
       <div class="wrap">
-        <a class="logo" href="pelatihan.html">FRESH<b>Consultant</b></a>
-        <ul>
-          <li><a href="pelatihan.html">Beranda</a></li>
-          <li>Tentang Kami</li>
-          <li>Pelatihan ⌄</li>
-          <li>Artikel</li>
-          <li>Aktivitas</li>
-          <li>Kontak</li>
-        </ul>
+        <a class="logo" href="index.html">FRESH<b>Consultant</b></a>
+        <nav class="nav-menu" id="fc-nav-menu" aria-label="Navigasi Utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li>Tentang Kami</li>
+            <li>Pelatihan ⌄</li>
+            <li>Artikel</li>
+            <li>Aktivitas</li>
+            <li>Kontak</li>
+          </ul>
+        </nav>
         <div class="sp">
-          <span class="ico">⌕</span
+          <a class="ico" href="index.html#pencarian" aria-label="Cari">⌕</a
           ><a class="btn" href="daftar.html">Hubungi Kami</a>
+          <button type="button" class="nav-toggle" id="fc-nav-toggle" aria-label="Buka Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </div>
     </header>
@@ -33,30 +38,68 @@
         <div class="reg">
           <div class="side">
             <h2>Pendaftaran Pelatihan</h2>
-            <p>Lengkapi date secara bertahap</p>
+            <p>Lengkapi data secara bertahap</p>
             <div class="im">👷</div>
           </div>
-          <div class="fm">
+          <form class="fm" id="fc-multistep-form">
             <h1>Daftarkan kebutuhan pelatihan Anda</h1>
-            <div class="bars"><i></i><i></i><i></i></div>
+            <div class="bars" id="fc-step-bars">
+              <i class="active"></i><i></i><i></i>
+            </div>
             <div class="st">
-              <span>Langkah 1 dari 3</span><span>Kebutuhan Pelatihan</span>
+              <span id="fc-step-counter">Langkah 1 dari 3</span>
+              <span id="fc-step-label">Kebutuhan Pelatihan</span>
             </div>
-            <h3>Informasi Pelatihan</h3>
-            <div class="r">
-              <div>
-                <label style="margin-top: 0">Judul Pelatihan</label>
-                <div class="in">Masukan judul pelatihan</div>
+
+            <div class="step-panel active" data-step="1" data-label="Kebutuhan Pelatihan">
+              <h3>Informasi Pelatihan</h3>
+              <div class="r">
+                <div>
+                  <label for="ms_judul" style="margin-top: 0">Judul Pelatihan <i>*</i></label>
+                  <input id="ms_judul" type="text" name="judul_pelatihan" placeholder="Masukkan judul pelatihan" required />
+                </div>
+                <div>
+                  <label for="ms_peserta" style="margin-top: 0">Jumlah Peserta</label>
+                  <input id="ms_peserta" type="number" min="1" name="jumlah_peserta" placeholder="Contoh: 10" />
+                </div>
               </div>
-              <div>
-                <label style="margin-top: 0">Jumlah Peserta</label>
-                <div class="in">Contoh : 10 Peserta</div>
+              <label for="ms_perusahaan">Nama Perusahaan <i>*</i></label>
+              <input id="ms_perusahaan" type="text" name="nama_perusahaan" placeholder="Masukkan nama perusahaan" required />
+              <div class="nx">
+                <button type="button" class="btn" data-next="2">Selanjutnya &nbsp;›</button>
               </div>
             </div>
-            <label>Nama Perusahaan <i>*</i></label>
-            <div class="in">Masukan nama peruhaaan</div>
-            <div class="nx"><a class="btn">Selanjutnya &nbsp;›</a></div>
-          </div>
+
+            <div class="step-panel" data-step="2" data-label="Data Kontak PIC">
+              <h3>Informasi Kontak</h3>
+              <div class="r">
+                <div>
+                  <label for="ms_nama" style="margin-top: 0">Nama Lengkap <i>*</i></label>
+                  <input id="ms_nama" type="text" name="nama_lengkap" placeholder="Masukkan nama lengkap Anda" required />
+                </div>
+                <div>
+                  <label for="ms_hp" style="margin-top: 0">No HP / WhatsApp <i>*</i></label>
+                  <input id="ms_hp" type="tel" name="no_hp" placeholder="08xxxxxxxxxx" required />
+                </div>
+              </div>
+              <label for="ms_email">Email <i>*</i></label>
+              <input id="ms_email" type="email" name="email" placeholder="nama@perusahaan.com" required />
+              <div class="nx">
+                <button type="button" class="btn btn-outline" data-prev="1">‹&nbsp; Kembali</button>
+                <button type="button" class="btn" data-next="3">Selanjutnya &nbsp;›</button>
+              </div>
+            </div>
+
+            <div class="step-panel" data-step="3" data-label="Catatan & Konfirmasi">
+              <h3>Catatan Tambahan</h3>
+              <label for="ms_pesan" style="margin-top: 0">Pesan / Kebutuhan Khusus</label>
+              <textarea id="ms_pesan" name="pesan" placeholder="Tuliskan jadwal yang diinginkan, lokasi, atau catatan lain..."></textarea>
+              <div class="nx">
+                <button type="button" class="btn btn-outline" data-prev="2">‹&nbsp; Kembali</button>
+                <button type="submit" class="btn">Kirim Pendaftaran</button>
+              </div>
+            </div>
+          </form>
         </div>
       </div>
     </main>
@@ -98,20 +141,27 @@
           <div>
             <h5>Butuh bantuan?</h5>
             <div class="ct">
-              <i></i>
+              <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i>
               <div>Kontak<br /><small>(0274) 422-1986</small></div>
             </div>
             <div class="ct">
-              <i></i>
+              <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></i>
               <div>Email<br /><small>fresh_consultant@yahoo.com</small></div>
             </div>
           </div>
         </div>
         <div class="cp">
           <span>Copyright 2026. PT FRESH GALANG MANDIRI</span>
-          <div class="soc"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="soc">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
         </div>
       </div>
     </footer>
+    <script src="assets/main.js"></script>
   </body>
 </html>
